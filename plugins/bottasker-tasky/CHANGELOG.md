@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.49
+
+- Discover supported Forms and Clients field types from the live tool schemas and use the file ID when linking a private attachment to a client.
+
 ## 0.2.48
 
 - Discover voice agents and outbound SIP triggers for client follow-up, schedule a call with confirmed consent and context, and verify the saved outcome while supporting the existing message flow.
