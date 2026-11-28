@@ -75,6 +75,10 @@ Do not present `webhook/http` or `notification` as available unless discovery sh
 
 ## Executable Form Contract
 
+Before creating or changing fields, inspect the current input schema of `bt_forms_create` or `bt_forms_update`. The allowed field types come from `formDefinition.fields[].type`. Use the native tool schema or the corresponding `inputSchema` returned by `bt_mcp_find_tools` for module `forms`, effect `write`. For an existing form, read its current field definitions with `bt_forms_get`. Connector discovery describes destinations and their fields.
+
+When the current schema offers `file`, use it for an attachment field. A submission stores the file privately in the solution's Files module and passes its file ID under the field's technical key. Map that ID to a destination that accepts file references.
+
 `bt_forms_create` and `bt_forms_update` accept `formDefinition.fields[].required` as a boolean. Set it explicitly for each input from the approved field plan. Example: `{ "id": "email", "key": "correo", "label": "Correo", "type": "email", "required": true, "validation": { "maxLength": 160 } }`. Use singular `validation` for constraints; workflow-node `validations: [{required:true}]` is a different schema. Required belongs to the form field, not to a mapping or only to the destination model. Preserve `required: false` for optional inputs. Content fields do not collect values and cannot enforce required input. Required boolean fields require a supplied value; do not assume this enforces affirmative consent.
 
 Use `settings: { columns: 12, rowHeight: 48, spacing: [12, 12] }` inside `formDefinition`. Each layout item's `i` should equal the field's visual `id`; submissions and mappings use its technical `key`. `optionsSource` is a field property, alongside `options`, `required` and `validation`; copy discovered reference sources rather than replacing IDs with labels. Confirmation config uses `title`, `message`, `buttonLabel`, optional `redirectUrl` and `autoRedirectSeconds`.
