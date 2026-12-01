@@ -80,6 +80,7 @@ Explicit approval is required before remove, delete, archive, submit-for-approva
 
 - Solution creation, module enablement, menu structure, templates: use `bottasker-app-builder`.
 - Complete solution design from natural language, including module selection and specialist delegation: use `bottasker-app-builder`.
+- Custom sidebar modules with their own list, ficha layout and records: use `bottasker-dynamic-module-architect`.
 - Base de datos (Data Hub), models, fields, relations, records, Dynamic Tables: use `bottasker-data-architect`.
 - Clientes, CRM, prospects/leads, person/company records, contacts, interactions, tasks, segments, CSV imports and contextual client follow-up: use `bottasker-clients-architect`.
 - Catalogs, product categories, products, variants, modifier groups, product properties, availability, and sales carts: use `bottasker-catalog-architect`.
