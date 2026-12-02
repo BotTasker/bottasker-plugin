@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.54
+
+- Use the native Dynamic Modules worker for scoped agent tools and workflow record actions, including creation, updates, archive and restore triggers.
+- Teach Tasky to assemble solutions that share the same published records across manual work, automations and AI agents.
+
+## 0.2.53
+
+- Design Dynamic Modules with compatible list and detail widgets, including initials, tags, stages, due dates, progress and linked records.
+- Reuse or build related modules for independent entities and verify links with the signed-in user's permissions.
+
+## 0.2.52
+
+- Prefer Dynamic Modules for custom operational records when planning a solution. Preserve native modules and use Base de datos where the use case or integration requires it.
+- Verify native ticket write tools against the connected registry before using them.
+
 ## 0.2.51
 
 - In Tasky, check Dynamic Modules permissions before preparing an approval and preserve completed writes and queued approvals when execution recovery stops.

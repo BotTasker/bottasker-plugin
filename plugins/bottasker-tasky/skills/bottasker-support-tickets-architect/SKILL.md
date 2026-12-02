@@ -72,11 +72,11 @@ Configure the module through **Configuración / Settings** and its **Estados / S
 
 ## Operate tickets safely
 
-Discover the exact schemas for `bt_tickets_list`, `bt_tickets_create` and `bt_tickets_update` in the connected MCP before calling them. These tools operate on the native default inbox of the selected solution (`appId`).
+Discover the native ticket list, create and update tools and their schemas through the connected MCP before calling them. Use the registered `bt_tickets_*` tools when discovery confirms they are available for the selected solution. If discovery finds only reporting or board operations, report the missing write capability and keep the native tickets intact.
 
-- List with `bt_tickets_list`. Use search, status, priority or assignee filters to find the intended ticket. Use the returned `id` and string `revision` for edits.
-- Create with `bt_tickets_create`. Supply `values.name`, `values.description` and any other fields required by the solution. When an authorized tool or screen provides configured custom field keys, put those values under `values.customFields`.
-- Update with `bt_tickets_update`. Supply `ticketId`, the last observed `expectedRevision` and only the fields to change. On a revision conflict, list again and reconcile the edit with the current record.
+- Use the discovered listing tool. Use search, status, priority or assignee filters to find the intended ticket. Use the returned `id` and string `revision` for edits.
+- Use the discovered creation tool. Supply `values.name`, `values.description` and any other fields required by the solution. When an authorized tool or screen provides configured custom field keys, put those values under `values.customFields`.
+- Use the discovered update tool. Supply `ticketId`, the last observed `expectedRevision` and only the fields to change. On a revision conflict, list again and reconcile the edit with the current record.
 - Give each create or update its own `requestKey`. Reuse the same key and identical arguments if the result of that write is uncertain.
 
 The native worker covers search, detail, summary, metadata/options, assignee lookup, history, attachment listing, creation, updates, assignment/removal, state change, replies, internal notes, attaching existing files and follow-up lifecycle operations. This is a capability map for discovery, not a list of assumed external tool endpoints.
