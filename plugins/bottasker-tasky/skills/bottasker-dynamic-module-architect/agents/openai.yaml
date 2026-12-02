@@ -1,0 +1,7 @@
+interface:
+  display_name: "BotTasker Dynamic Modules"
+  short_description: "Create and operate custom BotTasker modules, layouts, records and access."
+  brand_color: "#2563EB"
+  default_prompt: "Create a custom dynamic module for my BotTasker solution with a searchable list and a ficha layout."
+policy:
+  allow_implicit_invocation: true

@@ -2,15 +2,15 @@
 
 BotTasker business containers are called **solutions** (**soluciones** in Spanish; **soluções** in Portuguese). Internal names such as `apps`, `appId`, `bt_apps_*` and `bottasker-app-builder` remain unchanged. References to ChatGPT/OpenAI app registrations describe the host integration and retain that terminology.
 
-Installable BotTasker plugin for Codex and Claude Code. It bundles 16 Tasky skills and connects them to the hosted BotTasker MCP so an authenticated user can design, create, inspect, and operate BotTasker solutions.
+Installable BotTasker plugin for Codex and Claude Code. It bundles 17 Tasky skills and connects them to the hosted BotTasker MCP so an authenticated user can design, create, inspect, and operate BotTasker solutions.
 
-The default local Codex and Claude Code installation uses **direct MCP + 16 skills**, with native OAuth at `https://api.bottasker.ai/mcp`. No registered OpenAI app, App ID or Platform submission is required. App + skills remains an optional, explicitly requested route for an accessible registered app.
+The default local Codex and Claude Code installation uses **direct MCP + 17 skills**, with native OAuth at `https://api.bottasker.ai/mcp`. No registered OpenAI app, App ID or Platform submission is required. App + skills remains an optional, explicitly requested route for an accessible registered app.
 
 > **Distribution status:** available from this GitHub repository. It is not yet listed in the universal public plugin directory.
 
 ## Native discovery — 0.2.42
 
-Tasky uses Codex's native tool search and Claude Code's built-in `ToolSearch` to load the 353 stable BotTasker operations on demand. All 16 skills remain packaged. The default `direct` package connects to remote MCP with native OAuth; it does not install a JavaScript executor, require Cloudflare execution, or require an OpenAI app registration.
+Tasky uses Codex's native tool search and Claude Code's built-in `ToolSearch` to load the 353 stable BotTasker operations on demand. All 17 skills remain packaged. The default `direct` package connects to remote MCP with native OAuth; it does not install a JavaScript executor, require Cloudflare execution, or require an OpenAI app registration.
 
 Native discovery does not grant access. BotTasker still checks scopes, organization, solution and role permissions on each call. The companion Core release marks all 120 sensitive operations for native consent. Rejecting or cancelling a prompt stops that operation. The initial safe grant remains `mcp:read` and `mcp:write`; destructive execution needs its separate, explicitly approved scope.
 
@@ -20,13 +20,13 @@ For a local review package, run `node scripts/build-codex-package.mjs direct`. T
 
 ## Instalación para Codex, ChatGPT, Claude Code y otros agentes
 
-Elige **una sola vía por cliente**. Tasky incluye 16 skills y usa el MCP de producción `https://api.bottasker.ai/mcp` con OAuth. Tener el repositorio descargado o ver una skill no demuestra que las herramientas estén conectadas.
+Elige **una sola vía por cliente**. Tasky incluye 17 skills y usa el MCP de producción `https://api.bottasker.ai/mcp` con OAuth. Tener el repositorio descargado o ver una skill no demuestra que las herramientas estén conectadas.
 
 | Cliente y objetivo | Vía de instalación | Qué comprobar |
 | --- | --- | --- |
-| Codex CLI o una instalación directa del MCP con skills | [Comandos de Codex](#codex) | Plugin habilitado, 16 skills y OAuth completo |
-| ChatGPT con **Apps** y cuentas vinculadas | [Actualización del plugin en ChatGPT](#chatgpt-app-oauth-y-16-skills) | **Apps 1**, **Skills 16**, versión y cuenta visibles en la misma ficha |
-| Codex con una app personal ya registrada | [Paquete conectado local](#optional-native-app-connection-in-codex) | App accesible y 16 skills en esa instalación de Codex |
+| Codex CLI o una instalación directa del MCP con skills | [Comandos de Codex](#codex) | Plugin habilitado, 17 skills y OAuth completo |
+| ChatGPT con **Apps** y cuentas vinculadas | [Actualización del plugin en ChatGPT](#chatgpt-app-oauth-y-17-skills) | **Apps 1**, **Skills 17**, versión y cuenta visibles en la misma ficha |
+| Codex con una app personal ya registrada | [Paquete conectado local](#optional-native-app-connection-in-codex) | App accesible y 17 skills en esa instalación de Codex |
 | Claude Code | [Comandos de Claude Code](#claude-code) | Plugin habilitado y MCP autenticado desde `/mcp` |
 | Otro agente compatible con plugins | [Guía de compatibilidad](#other-agents-and-mcp-clients) | Soporte real de manifiestos, skills, transporte HTTP y OAuth |
 
@@ -41,7 +41,7 @@ Instala Tasky by BotTasker desde https://github.com/BotTasker/bottasker-plugin.
 Lee primero su README y detecta el cliente y la versión que estoy usando.
 Revisa las instalaciones existentes y elige una sola vía compatible:
 - Codex local: agrega el marketplace GitHub e instala
-  bottasker-tasky@bottasker-tasky con MCP directo y las 16 skills.
+  bottasker-tasky@bottasker-tasky con MCP directo y las 17 skills.
   No registres una app ni pidas un App ID para esta instalación.
 - ChatGPT con Apps y cuentas vinculadas: descarga el ZIP de mi plugin personal,
   genera chatgpt-update y usa Upload new version en ese mismo registro.
@@ -49,7 +49,7 @@ Revisa las instalaciones existentes y elige una sola vía compatible:
   y usa connected; no uses esa modalidad para una instalación MCP directa.
 - Claude Code: agrega el marketplace e instala bottasker-tasky@bottasker-tasky.
 - Otro cliente: comprueba su soporte de plugins y OAuth; si solo admite MCP,
-  explica que eso no instala automáticamente las 16 skills.
+  explica que eso no instala automáticamente las 17 skills.
 Usa producción: https://api.bottasker.ai/mcp. No adivines IDs de apps,
 no reutilices un registro eliminado y no sustituyas OAuth por una API key.
 Para Codex local no abras ni modifiques Platform, registros de publicación
@@ -59,7 +59,7 @@ El perfil submission es exclusivamente para el portal público, no para instalar
 Si detectas duplicados, muéstramelos y pregunta cuál conservar.
 Deja que yo complete el login, elija mi organización y autorice la conexión.
 Una instalación local de Codex no actualiza el plugin de ChatGPT en la nube.
-Después verifica el plugin, las 16 skills cuando el cliente las admita,
+Después verifica el plugin, las 17 skills cuando el cliente las admita,
 y el perfil/cuenta de la conexión con una consulta de solo lectura.
 No ejecutes workflows ni crees o modifiques datos para probar la instalación.
 Si necesitas que yo reinicie la app o abra un chat nuevo, indícalo.
@@ -81,20 +81,20 @@ An MCP-only connection exposes server tools, not automatically the 16 packaged s
 1. Reinicia la aplicación o abre una sesión nueva cuando el cliente lo requiera.
 2. Comprueba una sola variante activa de Tasky y el endpoint de producción.
 3. Completa OAuth y confirma la organización seleccionada; no compartas tokens o contraseñas con el agente.
-4. Verifica las 16 skills en los clientes que admiten el paquete. Para la variante conectada de OpenAI, comprueba también **Apps 1**, **Skills 16** y la cuenta en **Manage → Connected accounts**.
+4. Verifica las 17 skills en los clientes que admiten el paquete. Para la variante conectada de OpenAI, comprueba también **Apps 1**, **Skills 17** y la cuenta en **Manage → Connected accounts**.
 5. Pide: «Muestra el perfil y la organización de mi conexión BotTasker, sin hacer cambios». Comprueba que usa herramientas reales y devuelve la identidad esperada. La lista completa de herramientas puede cargarse bajo demanda; un chat abierto antes de instalar puede conservar herramientas antiguas.
 
 ## Languages
 
-Tasky's 16 skills include guidance for Spanish, Brazilian Portuguese and English. They follow an explicitly requested response language or the user's current request, retaining the established preference for ambiguous short messages. Plans, questions, confirmations and summaries follow that language. Generated content can use a separately requested language; changing the conversation language does not authorize translating existing records. Tool identifiers, payload keys, enum values and error codes keep their exact values.
+Tasky's 17 skills include guidance for Spanish, Brazilian Portuguese and English. They follow an explicitly requested response language or the user's current request, retaining the established preference for ambiguous short messages. Plans, questions, confirmations and summaries follow that language. Generated content can use a separately requested language; changing the conversation language does not authorize translating existing records. Tool identifiers, payload keys, enum values and error codes keep their exact values.
 
 The submission includes listing translations for `en-US`, `es-PE` and `pt-BR`, with English in the base listing fields. Both manifests and package profiles retain these translations. OpenAI currently imports and retains translations without changing visible directory text or listing API responses; see [Translate listing text](https://developers.openai.com/plugins/deploy/submission#translate-listing-text).
 
 These changes apply to the packaged assistant guidance and listing metadata. BotTasker's login/consent pages and other web UI use their own application translations. Language switching should be evaluated with the scenarios in `submission/review-matrix.md`; packaging checks do not prove model output quality.
 
-## ChatGPT: app, OAuth y 16 skills
+## ChatGPT: app, OAuth y 17 skills
 
-Un **Custom MCP** creado con **Create as a plugin** puede mostrar **Apps 1** y una cuenta OAuth sin incluir ninguna skill. La descripción que dice «16 skills», las herramientas MCP que cargan guías y un paquete instalado localmente no demuestran que estén en esa ficha de ChatGPT. Para añadirlas al mismo registro:
+Un **Custom MCP** creado con **Create as a plugin** puede mostrar **Apps 1** y una cuenta OAuth sin incluir ninguna skill. La descripción que dice «17 skills», las herramientas MCP que cargan guías y un paquete instalado localmente no demuestran que estén en esa ficha de ChatGPT. Para añadirlas al mismo registro:
 
 1. En [ChatGPT Plugins](https://chatgpt.com/plugins), abre tu Tasky existente. Si aún no existe, usa **Add → Add custom MCP server**, nombre **Tasky by BotTasker**, URL `https://api.bottasker.ai/mcp`, autenticación **OAuth**, y completa **Create as a plugin**. Selecciona tu organización en el consentimiento de BotTasker y verifica la cuenta en **Manage**.
 2. En la ficha del plugin, abre **More actions → Download plugin ZIP**. Conserva esa descarga como copia del registro actual; contiene su nombre técnico y el vínculo a su app.
@@ -105,7 +105,7 @@ node scripts/build-codex-package.mjs chatgpt-update --existing-plugin-zip=/ruta/
 ```
 
 4. El comando devuelve la ruta de un ZIP `bottasker-tasky-<versión>-chatgpt-update.zip`. En **ese mismo plugin de ChatGPT**, elige **More actions → Upload new version → Choose file**, selecciona el ZIP generado y completa la actualización. No uses el ZIP público `submission` aquí ni crees otro Custom MCP.
-5. Pulsa **View plugin** y comprueba **Apps 1**, **Skills 16** y la versión de la publicación elegida. En **Manage → Connected accounts**, verifica que la cuenta elegida sigue conectada por OAuth y la URL es `https://api.bottasker.ai/mcp`. Abre un chat nuevo para probar una consulta de solo lectura.
+5. Pulsa **View plugin** y comprueba **Apps 1**, **Skills 17** y la versión de la publicación elegida. En **Manage → Connected accounts**, verifica que la cuenta elegida sigue conectada por OAuth y la URL es `https://api.bottasker.ai/mcp`. Abre un chat nuevo para probar una consulta de solo lectura.
 
 El generador conserva exactamente el nombre técnico y la referencia a la app del ZIP descargado, pero toma las skills y los recursos de este repositorio. No copia credenciales, no vuelve a registrar la app ni solicita permisos nuevos. Excluye los servidores MCP duplicados y los casos de revisión del portal, que solo corresponden al paquete público con su servidor declarado. Una actualización de habilidades puede requerir un chat nuevo; ni generar el archivo ni instalar un marketplace local publica esta actualización en ChatGPT.
 
@@ -113,7 +113,7 @@ Los ZIP que contienen la app personal quedan en `.tasky-runtime/`, excluido de G
 
 ## Optional native app connection in Codex
 
-App + 16 skills is optional and requires an explicit request. The default local Codex installation uses direct MCP + skills and does not need this registration. A personal connected plugin can be used before public marketplace publication. The registered app supplies the host's connection/account buttons; bundled skills supply Tasky's workflows. A custom HTML widget is optional and does not create those authentication controls.
+App + 17 skills is optional and requires an explicit request. The default local Codex installation uses direct MCP + skills and does not need this registration. A personal connected plugin can be used before public marketplace publication. The registered app supplies the host's connection/account buttons; bundled skills supply Tasky's workflows. A custom HTML widget is optional and does not create those authentication controls.
 
 This is a **local Codex installation**, separate from updating the ChatGPT cloud plugin above. For the private development route:
 
@@ -138,7 +138,7 @@ Replace `<actual-id>` with the value from your own registered app. These are alt
 
 The command prints a generated marketplace directory and ZIP; it does not install or publish. Add that directory through `codex plugin marketplace add <generated-directory>` and install `bottasker-tasky@bottasker-tasky-connected`. In Codex's plugin settings, enable the connected variant and disable any other Tasky variant for this acceptance test, preserving the chosen environment. Open a new chat and verify **Connect/Authenticate**, account display, setup, and read-only tools. Do not enable an app mapping that the current account cannot access: the host can suppress the otherwise usable bundled MCP. This does not upload skills to the corresponding ChatGPT cloud plugin; use `chatgpt-update` for that record.
 
-The explicit `connected` build contains `.app.json` plus the 16 skills and sets the supplied app dependency as required. It removes every bundled MCP declaration and portal-only review metadata, so the installation cannot silently become a direct-MCP connection. The `connected` profile without an app identity fails before creating output. Running the builder without a profile instead creates the direct-MCP package; public submission requires the explicit `submission` profile. Only an actual signed-in client test establishes availability and successful authentication.
+The explicit `connected` build contains `.app.json` plus the 17 skills and sets the supplied app dependency as required. It removes every bundled MCP declaration and portal-only review metadata, so the installation cannot silently become a direct-MCP connection. The `connected` profile without an app identity fails before creating output. Running the builder without a profile instead creates the direct-MCP package; public submission requires the explicit `submission` profile. Only an actual signed-in client test establishes availability and successful authentication.
 
 The Local/PROD selector manages the two direct-MCP marketplaces only. A Tasky installation from `bottasker-tasky-connected` is reported as outside that selector's managed marketplaces; remove that test installation through Codex before using the selector again. Removing a test plugin does not revoke its BotTasker grant; account revocation is managed separately.
 
@@ -150,7 +150,7 @@ For public distribution, upload the separate submission ZIP through [OpenAI Plat
 
 ### Codex
 
-La instalación predeterminada es **MCP directo + las 16 skills**, con OAuth nativo y el endpoint de producción. Ejecuta:
+La instalación predeterminada es **MCP directo + las 17 skills**, con OAuth nativo y el endpoint de producción. Ejecuta:
 
 ```bash
 codex plugin marketplace add BotTasker/bottasker-plugin --ref main
@@ -158,7 +158,7 @@ codex plugin add bottasker-tasky@bottasker-tasky
 codex mcp login bottasker-tasky --scopes mcp:read,mcp:write
 ```
 
-Completa el inicio de sesión de BotTasker y elige tu organización. Abre un chat nuevo y comprueba una sola variante habilitada, las 16 skills y el MCP `bottasker-tasky` en `https://api.bottasker.ai/mcp`. Verifica el perfil con una consulta de solo lectura antes de afirmar que la conexión funciona.
+Completa el inicio de sesión de BotTasker y elige tu organización. Abre un chat nuevo y comprueba una sola variante habilitada, las 17 skills y el MCP `bottasker-tasky` en `https://api.bottasker.ai/mcp`. Verifica el perfil con una consulta de solo lectura antes de afirmar que la conexión funciona.
 
 No necesitas crear una app de OpenAI, copiar un App ID, entrar en Platform ni iniciar una solicitud de publicación. No modifiques Bottasker Developer ni otros plugins. Si estás reemplazando una variante `connected`, retira solo esa instalación local con la autorización del usuario; no borres su registro de app ni su publicación.
 
@@ -170,7 +170,7 @@ cd bottasker-plugin
 node scripts/build-codex-package.mjs
 ```
 
-El generador usa el perfil `direct` de forma predeterminada y devuelve `directory`. Instálalo con `codex plugin marketplace add <generated-directory>` y `codex plugin add bottasker-tasky@bottasker-tasky`. El paquete incluye MCP + 16 skills, sin `.app.json` ni dependencia de una app registrada. La generación no instala ni autentica por sí sola.
+El generador usa el perfil `direct` de forma predeterminada y devuelve `directory`. Instálalo con `codex plugin marketplace add <generated-directory>` y `codex plugin add bottasker-tasky@bottasker-tasky`. El paquete incluye MCP + 17 skills, sin `.app.json` ni dependencia de una app registrada. La generación no instala ni autentica por sí sola.
 
 ### Codex direct-MCP compatibility
 
@@ -199,7 +199,7 @@ Use the [installation prompt above](#prompt-para-que-un-agente-haga-la-instalaci
 | Marketplace name | `bottasker-tasky` |
 | Plugin name | `bottasker-tasky` |
 | Default Codex install target | `bottasker-tasky@bottasker-tasky` |
-| Default Codex package profile | `direct`: MCP + 16 skills; no registered app |
+| Default Codex package profile | `direct`: MCP + 17 skills; no registered app |
 | Optional App + skills target | `bottasker-tasky@bottasker-tasky-connected`, explicit request and accessible registered app required |
 | Plugin source directory | `plugins/bottasker-tasky` |
 | MCP server name | `bottasker-tasky` |
@@ -210,7 +210,7 @@ Do not infer alternative names or endpoints. The repository root is the marketpl
 
 ## Update an existing GitHub installation
 
-Para la instalación predeterminada de Codex, ejecuta `codex plugin marketplace upgrade bottasker-tasky` y después `codex plugin add bottasker-tasky@bottasker-tasky`. Conserva OAuth y comprueba la versión, las 16 skills y el perfil conectado.
+Para la instalación predeterminada de Codex, ejecuta `codex plugin marketplace upgrade bottasker-tasky` y después `codex plugin add bottasker-tasky@bottasker-tasky`. Conserva OAuth y comprueba la versión, las 17 skills y el perfil conectado.
 
 Si elegiste explícitamente App + skills, actualiza el checkout con `git pull --ff-only`, ejecuta `connected --plugin-id=<misma-app>` y actualiza su marketplace generado. Para una actualización solicitada del plugin de ChatGPT en la nube, usa `chatgpt-update` y **Upload new version** sobre ese registro. Ninguna de estas acciones requiere modificar Platform.
 
@@ -227,13 +227,13 @@ node scripts/validate-plugin.mjs
 node scripts/build-codex-package.mjs submission
 ```
 
-Usa el archivo `bottasker-tasky-<versión>-submission.zip` que imprime el comando para actualizar **la solicitud existente** en [OpenAI Platform Plugins](https://platform.openai.com/plugins), mediante la vía **With MCP**. Incluye las 16 skills, las traducciones de publicación para español, portugués de Brasil e inglés, el enlace de demostración `https://youtu.be/GE1NGw_v7jc`, los casos de revisión y la configuración OAuth de `https://api.bottasker.ai/mcp`. Conserva el nombre público `bottasker-tasky` para actualizar esa solicitud.
+Usa el archivo `bottasker-tasky-<versión>-submission.zip` que imprime el comando para actualizar **la solicitud existente** en [OpenAI Platform Plugins](https://platform.openai.com/plugins), mediante la vía **With MCP**. Incluye las 17 skills, las traducciones de publicación para español, portugués de Brasil e inglés, el enlace de demostración `https://youtu.be/GE1NGw_v7jc`, los casos de revisión y la configuración OAuth de `https://api.bottasker.ai/mcp`. Conserva el nombre público `bottasker-tasky` para actualizar esa solicitud.
 
 El workflow **Validate Tasky plugin** también genera este ZIP como artefacto **tasky-openai-submission** en GitHub Actions después de pasar las pruebas. Descarga el artefacto del commit que quieres revisar y extrae el archivo `*-submission.zip` de su interior; ese archivo es el que se sube a OpenAI.
 
 La publicación pública recibe directamente el servidor MCP; no acepta la referencia a una app personal mediante `apps` o `.app.json`. Por eso este ZIP es distinto del `chatgpt-update`. Consulta la [documentación de envío de OpenAI](https://developers.openai.com/plugins/deploy/submission).
 
-Si cambias el servidor, despliega y verifica primero producción; después sube el ZIP y vuelve a escanear las herramientas. Una corrección solo de empaquetado no modifica el catálogo MCP ni resuelve por sí sola observaciones sobre herramientas. Antes de solicitar revisión comprueba metadatos, **16 skills**, autenticación, escaneo, idiomas y video. El titular introduce sus credenciales de demostración y revisa las declaraciones legales en el portal.
+Si cambias el servidor, despliega y verifica primero producción; después sube el ZIP y vuelve a escanear las herramientas. Una corrección solo de empaquetado no modifica el catálogo MCP ni resuelve por sí sola observaciones sobre herramientas. Antes de solicitar revisión comprueba metadatos, **17 skills**, autenticación, escaneo, idiomas y video. El titular introduce sus credenciales de demostración y revisa las declaraciones legales en el portal.
 
 ## Prerequisites and authentication
 
@@ -247,7 +247,7 @@ Access tokens are intentionally short-lived. Codex and Claude Code retain the ro
 
 ## Install from a local checkout
 
-For local Codex, the checkout is also a direct-MCP marketplace with all 16 skills. Use:
+For local Codex, the checkout is also a direct-MCP marketplace with all 17 skills. Use:
 
 ```bash
 codex plugin marketplace add .
@@ -408,7 +408,7 @@ node --test scripts/codex-package.test.mjs scripts/environment/environment.test.
 node scripts/build-codex-package.mjs submission
 ```
 
-The last command creates a ZIP under `.tasky-runtime/packages/`, containing the portable `plugin.json`, `mcp.json`, 16 skills, assets, license and compatibility files. Portal submission uses a registered public OAuth client (`provided`, `tokenEndpointAuthMethod: "none"`) with PKCE and no client secret. Initial scopes are `mcp:read mcp:write`; destructive scope is excluded. The existing connection guide is declared as the setup skill. Generated builds stay out of Git.
+The last command creates a ZIP under `.tasky-runtime/packages/`, containing the portable `plugin.json`, `mcp.json`, 17 skills, assets, license and compatibility files. Portal submission uses a registered public OAuth client (`provided`, `tokenEndpointAuthMethod: "none"`) with PKCE and no client secret. Initial scopes are `mcp:read mcp:write`; destructive scope is excluded. The existing connection guide is declared as the setup skill. Generated builds stay out of Git.
 
 Direct repository installs use `mcp.json` with native OAuth discovery and only non-secret protocol/version headers; registered-app profiles exclude a duplicate MCP connection. The current Codex desktop parser rejects per-server `extensions` in that file and otherwise drops the server. The portal submission build replaces it with `submission/mcp.json`, which contains the explicit OAuth configuration required for importing the connection settings. Use the submission ZIP for the portal, not as a desktop test marketplace. Keep both endpoints aligned; validation rejects a mismatched submission endpoint or unsafe initial scopes.
 
