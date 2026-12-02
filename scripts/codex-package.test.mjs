@@ -11,7 +11,7 @@ import { readJson } from './environment/runtime.mjs'
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pluginId = 'plugin_asdk_app_0123456789abcdef0123456789abcdef'
 
-test('default package retains all 16 skills and the native HTTP connection without app registration or local execution', (t) => {
+test('default package retains all 17 skills and the native HTTP connection without app registration or local execution', (t) => {
   const root = fixture(t)
   const result = buildPackage({ root })
   assert.equal(result.profile, 'direct')
@@ -24,7 +24,7 @@ test('default package retains all 16 skills and the native HTTP connection witho
   assert.equal(portable.command, undefined)
   assert.equal(fs.existsSync(path.join(result.plugin, '.app.json')), false)
   assert.equal(fs.existsSync(path.join(result.plugin, 'local-executor')), false)
-  assert.equal(fs.readdirSync(path.join(result.plugin, 'skills')).length, 16)
+  assert.equal(fs.readdirSync(path.join(result.plugin, 'skills')).length, 17)
   const claude = readJson(path.join(result.plugin, 'claude.mcp.json')).mcpServers['bottasker-tasky']
   const codex = readJson(path.join(result.plugin, '.mcp.json')).mcpServers['bottasker-tasky']
   assert.deepEqual(claude.headers, portable.headers)
@@ -85,11 +85,11 @@ function cloudArchive(root, mutate = () => {}) {
   return { zip, manifest, apps }
 }
 
-test('default build includes direct MCP and 16 skills without a registered app', (t) => {
+test('default build includes direct MCP and 17 skills without a registered app', (t) => {
   const root = fixture(t)
   const result = buildPackage({ root })
   assert.equal(result.profile, 'direct')
-  assert.equal(fs.readdirSync(path.join(result.plugin, 'skills')).length, 16)
+  assert.equal(fs.readdirSync(path.join(result.plugin, 'skills')).length, 17)
   assert.equal(fs.existsSync(path.join(result.plugin, '.app.json')), false)
   const portable = readJson(path.join(result.plugin, 'plugin.json'))
   const compatibility = readJson(path.join(result.plugin, '.codex-plugin/plugin.json'))
@@ -128,7 +128,7 @@ test('ChatGPT update adds skills to the same cloud plugin without duplicating MC
   const downloaded = cloudArchive(root)
   const result = buildPackage({ root, profile: 'chatgpt-update', existingPluginZip: downloaded.zip })
   const entries = execFileSync('unzip', ['-Z1', result.zip], { encoding: 'utf8' }).trim().split('\n')
-  assert.equal(entries.filter((entry) => /^skills\/[^/]+\/SKILL.md$/.test(entry)).length, 16)
+  assert.equal(entries.filter((entry) => /^skills\/[^/]+\/SKILL.md$/.test(entry)).length, 17)
   assert.ok(entries.includes('skills/bottasker-support-tickets-architect/SKILL.md'))
   assert.ok(entries.includes('skills/bottasker-support-tickets-architect/agents/openai.yaml'))
   assert.equal(result.existingPluginName, downloaded.manifest.name)
@@ -194,7 +194,7 @@ test('submission ZIP contains skills, OAuth, legal metadata and onboarding, with
   assert.ok(entries.includes('plugin.json'))
   assert.ok(entries.includes('mcp.json'))
   assert.ok(entries.includes('LICENSE'))
-  assert.equal(entries.filter((entry) => /^skills\/[^/]+\/SKILL.md$/.test(entry)).length, 16)
+  assert.equal(entries.filter((entry) => /^skills\/[^/]+\/SKILL.md$/.test(entry)).length, 17)
   assert.ok(entries.includes('skills/bottasker-support-tickets-architect/SKILL.md'))
   assert.ok(entries.includes('skills/bottasker-support-tickets-architect/agents/openai.yaml'))
   assert.ok(!entries.some((entry) => /\.app\.json|\.env|hooks\/|\.tasky-runtime/.test(entry)))
@@ -230,7 +230,7 @@ test('connected package uses only the supplied registered app and leaves canonic
   assert.equal(readJson(path.join(result.plugin, '.codex-plugin/plugin.json')).mcpServers, undefined)
   assert.equal(fs.existsSync(path.join(result.plugin, 'mcp.json')), false)
   const entries = execFileSync('unzip', ['-Z1', result.zip], { encoding: 'utf8' }).trim().split('\n')
-  assert.equal(entries.filter((entry) => /^skills\/[^/]+\/SKILL.md$/.test(entry)).length, 16)
+  assert.equal(entries.filter((entry) => /^skills\/[^/]+\/SKILL.md$/.test(entry)).length, 17)
   assert.ok(!entries.some((entry) => /(^|\/)(mcp\.json|\.mcp\.json|claude\.mcp\.json|\.claude-plugin)(\/|$)/.test(entry)))
 })
 
@@ -245,7 +245,7 @@ for (const identity of [
     const result = buildPackage({ root, profile: 'connected', pluginId: identity })
     assert.equal(result.appId, 'asdk_app_0123456789abcdef0123456789abcdef')
     assert.equal(readJson(path.join(result.plugin, '.app.json')).apps['bottasker-tasky'].id, result.appId)
-    assert.equal(fs.readdirSync(path.join(result.plugin, 'skills')).length, 16)
+    assert.equal(fs.readdirSync(path.join(result.plugin, 'skills')).length, 17)
     assert.equal(fs.existsSync(path.join(result.plugin, 'mcp.json')), false)
     assert.throws(() => buildPackage({ root, profile: 'submission', pluginId: identity }))
   })

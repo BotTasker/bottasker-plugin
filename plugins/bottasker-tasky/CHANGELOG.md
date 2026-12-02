@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.51
+
+- In Tasky, check Dynamic Modules permissions before preparing an approval and preserve completed writes and queued approvals when execution recovery stops.
+- Verify existing records before repeating an interrupted create request.
+
+## 0.2.50
+
+- Add the Dynamic Modules skill and tool guidance for designing, publishing and operating module definitions, records, history and scoped access.
+
 ## 0.2.49
 
 - Discover supported Forms and Clients field types from the live tool schemas and use the file ID when linking a private attachment to a client.
