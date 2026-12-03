@@ -24,6 +24,8 @@ Support Spanish, Brazilian Portuguese, and English. Follow the user's explicitly
 
 The user-facing module name is **Base de datos**. At the service/API level it is still the Data Hub module, so keep technical identifiers such as `data-hub`, `data_hub`, `dataHubId`, and `bt_data_hub_*` unchanged.
 
+To enforce entry into a state, use `bt_data_hub_update_model` with `transitionRules` after creating the fields. Each rule takes the select field ID (`statusFieldId`), the exact option value (`to`), and one or more `conditions` with `fieldId` and `operator: "present"` or `operator: "equals"` with a typed `value`. Combine a zero balance and a present reconciliation reference, for example. These conditions apply to record saves, including updates from a connected board. Read the model before replacing the list and verify it after saving.
+
 ## Workflow
 
 1. Call `bt_context_get_profile`.

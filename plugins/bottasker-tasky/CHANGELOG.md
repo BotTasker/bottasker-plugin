@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.55
+
+- Preserve explicit solution names and module choices and verify changes to existing module assignments.
+- Document typed calendar event and availability inputs, exact client catalog checks, and configurable database transition rules.
+
 ## 0.2.54
 
 - Use the native Dynamic Modules worker for scoped agent tools and workflow record actions, including creation, updates, archive and restore triggers.
