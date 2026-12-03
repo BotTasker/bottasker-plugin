@@ -57,6 +57,7 @@ Roles and permissions are not a default pillar for this skill right now. Only in
 4. For an existing solution, resolve `appId` with `bt_apps_list` or `bt_apps_get`.
 5. Check the five Solution Experience Architecture pillars. Ask clarification questions before calling `bt_apps_blueprint_plan` or proposing a solution when missing answers would change the data model, intake path, tracking/control design, lifecycle, or daily work surfaces.
 6. When creating a complete solution from natural language and the critical pillars are clear enough, call `bt_apps_blueprint_plan`.
+   When a name and modules have been selected, pass `name` and the exact `moduleKeys` to the planner. Review returned issues and any specialist stage marked `needs_configuration` before writes. For a modules-only update, send `payload.modules` and read back the solution to confirm the assignment and menu. Supply `menuGroups` only when changing the menu explicitly.
 7. Compile approved blueprints into proposed setup stages with `bt_apps_implementation_plan`; this does not execute them.
 8. If AI Agents may be needed, call `bt_ai_agent_tools_discover` only as supporting discovery, not as the owner of the solution plan.
 9. Present the solution blueprint as a visual design and ask for approval before writes.
