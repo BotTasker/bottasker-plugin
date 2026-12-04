@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.59
+
+- Keep ficha rows within their 12-unit width when adding calculated values and correct only the row reported by validation.
+
 ## 0.2.58
 
 - Configure personal and shared saved views, reverse related lists, invocable automation buttons and calculated fields for Dynamic Modules.
