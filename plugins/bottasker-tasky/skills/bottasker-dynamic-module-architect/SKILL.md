@@ -103,3 +103,9 @@ Use the native **Módulos dinámicos** worker (registry key `dynamic-modules`). 
 ## Manage access
 
 Use `bt_dynamic_modules_list_access` to identify the organization user and their direct grant. Take explicit approval before `bt_dynamic_modules_set_access`, using the exact user and module IDs. Read is required for write or archive. These permissions are additive with roles, and removing direct access does not revoke role access. Verify the grant after saving. Never grant access to resolve your own authorization errors.
+
+### Custom field and button permissions
+
+When requested, use `bt_dynamic_modules_get_resource_permissions` to read the module's named permission catalogue and exact access revision. Resolve users or roles with `bt_dynamic_modules_list_permission_subjects`; use their verified IDs from the same organization. Explain the scope before obtaining approval for `bt_dynamic_modules_save_resource_permissions` or `bt_dynamic_modules_set_resource_permission_assignment`. Keep existing permission IDs on rename. A permission referenced by a draft or publication must be unbound before removal. Verify each approved assignment by reading back the corresponding subject. A conflict requires a fresh read and review.
+
+Bind catalogue IDs in the draft using `fields[].access.read`, `fields[].access.write` and `recordActions[].permissionId`. Keep the title available. Preserve existing bindings when editing the layout or a button. Field and button rules become active with the approved publication. Assignments take effect immediately and add to role assignments. A field's write restriction applies in addition to its read restriction and base module edit access. Managing the catalogue has its own permission. An administrator, AI agent or automation only receives protected access through the authorization of its actual execution identity. Never infer a hidden value, weaken a rule or grant Tasky access to complete a denied operation.
