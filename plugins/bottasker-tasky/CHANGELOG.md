@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.58
+
+- Configure personal and shared saved views, reverse related lists, invocable automation buttons and calculated fields for Dynamic Modules.
+
 ## 0.2.57
 
 - Teach Tasky to arrange existing Dynamic Module rows in ordered desktop tabs and collapsible sections that stack on mobile.
