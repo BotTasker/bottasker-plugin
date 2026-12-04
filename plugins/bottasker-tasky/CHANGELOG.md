@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.61
+
+- Configure named Dynamic Module permissions, assign them to users or roles, and bind them to field and record-button rules.
+
 ## 0.2.60
 
 - Resolve saved views and configured record buttons from the open Dynamic Module and use the actual approval returned by the tool.
