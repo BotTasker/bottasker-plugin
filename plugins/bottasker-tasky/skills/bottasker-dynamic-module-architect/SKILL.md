@@ -47,6 +47,12 @@ Choose widgets by meaning and by what the user does with the data. Actually writ
 
 List widget `avatar` requires text and is only a primary cell widget. Ficha selection tags use the widget type `badge`. Use a real relation widget over a relation property. For a clickable related person, use `related` in the referring module and use `avatar` on that person's title in the target module. Keep the stable business value in the property and use presentation widgets rather than copying text for display. Avoid defaulting to plain text when a compatible widget improves scanning or makes a record actionable.
 
+## Organize the ficha in sections
+
+- Use short section names that reflect how people work, such as **Resumen**, **Pagos** and **Gestiones** for collections. Consecutive `tab` sections share a tab strip on wide screens and appear in the same order on narrow screens. Use `collapsible` for supplementary details and `collapsed: true` when the user wants that group closed on opening.
+- Read `bt_dynamic_modules_get_draft` first. Use `bt_dynamic_modules_update_draft_presentation` with `moduleId`, the current `revision`, and the full ordered `sections` array. Each item is `{ id, label, kind: "tab" | "collapsible", rowIds, collapsed? }`. Reuse existing section and row IDs; allocate new section IDs with `bt_dynamic_modules_allocate_ids`. Each row can appear once. Rows omitted from every group remain in the main layout, and `sections: []` moves every row back there. If making other presentation edits, omit `sections` to preserve the current grouping.
+- A full definition stores section metadata without `rowIds` and links each grouped row by `sectionId`. Grouping leaves the fields, values, widgets and visibility rules intact. Verify the draft order and mappings. Publish only the approved revision, using the signed-in user's permissions.
+
 ## Configure conditional record rules
 
 - Use `bt_dynamic_modules_get_draft` to obtain the current revision, field IDs, option IDs, and row and widget IDs. Use `bt_dynamic_modules_update_draft_presentation` with `conditions` to patch the draft in place. Each edit uses `target: "field" | "widget" | "row"` and `id`. Set `visibleWhen` on any supported target and `requiredWhen` on fields. A rule group contains `mode: "all" | "any"` and `conditions` with `fieldId`, `operator`, and a typed `value` when needed. For selection fields use option IDs. `null` clears the indicated rule and omitted policies keep their current configuration.
