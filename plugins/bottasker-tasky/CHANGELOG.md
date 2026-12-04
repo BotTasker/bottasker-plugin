@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.60
+
+- Resolve saved views and configured record buttons from the open Dynamic Module and use the actual approval returned by the tool.
+
 ## 0.2.59
 
 - Keep ficha rows within their 12-unit width when adding calculated values and correct only the row reported by validation.
