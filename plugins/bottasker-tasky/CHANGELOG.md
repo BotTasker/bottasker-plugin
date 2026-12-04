@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.57
+
+- Teach Tasky to arrange existing Dynamic Module rows in ordered desktop tabs and collapsible sections that stack on mobile.
+
 ## 0.2.56
 
 - Teach Tasky to configure conditional visibility and required fields in Dynamic Modules and resolve blocked record edits.
