@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.56
+
+- Teach Tasky to configure conditional visibility and required fields in Dynamic Modules and resolve blocked record edits.
+
 ## 0.2.55
 
 - Preserve explicit solution names and module choices and verify changes to existing module assignments.
