@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.62
+
+- Configure Dynamic Module list summary cards and read their server-calculated values with the user's filters and permissions.
+
 ## 0.2.61
 
 - Configure named Dynamic Module permissions, assign them to users or roles, and bind them to field and record-button rules.

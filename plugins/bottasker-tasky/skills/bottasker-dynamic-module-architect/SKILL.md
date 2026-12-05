@@ -104,7 +104,13 @@ Use the native **Módulos dinámicos** worker (registry key `dynamic-modules`). 
 
 Use `bt_dynamic_modules_list_access` to identify the organization user and their direct grant. Take explicit approval before `bt_dynamic_modules_set_access`, using the exact user and module IDs. Read is required for write or archive. These permissions are additive with roles, and removing direct access does not revoke role access. Verify the grant after saving. Never grant access to resolve your own authorization errors.
 
-### Custom field and button permissions
+### List summary cards
+
+When useful, configure up to six summary cards in `listSummaryCards` through `bt_dynamic_modules_update_draft_presentation`. Read the draft first and preserve IDs and cards that the user is keeping. The supplied array replaces the complete card list. Use `{id, label, operation: "count"}` for a count, `{id, label, operation: "sum", fieldId}` for a numeric sum, or a count with `condition: {fieldId, optionId}` for a selected option. A card can carry `permissionId` from the module's named permissions. The reader must also have access to every referenced field. Review the draft and publish the approved revision.
+
+Read verified results through `bt_dynamic_modules_list_summary` with the same `viewId`, search, quick filter, numeric filter, archive status and creation dates as the user's list. For dates use `dateRange: {from, to}` in Unix milliseconds with an exclusive end. Never calculate the total from paginated records. When `limited` is true, narrow the filters with the user. A null card value means a result is unavailable or pending, not zero.
+
+### Custom field, button and card permissions
 
 When requested, use `bt_dynamic_modules_get_resource_permissions` to read the module's named permission catalogue and exact access revision. Resolve users or roles with `bt_dynamic_modules_list_permission_subjects`; use their verified IDs from the same organization. Explain the scope before obtaining approval for `bt_dynamic_modules_save_resource_permissions` or `bt_dynamic_modules_set_resource_permission_assignment`. Keep existing permission IDs on rename. A permission referenced by a draft or publication must be unbound before removal. Verify each approved assignment by reading back the corresponding subject. A conflict requires a fresh read and review.
 
