@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.63
+
+- Preview, approve and monitor Dynamic Module spreadsheet imports and export filtered records.
+
 ## 0.2.62
 
 - Configure Dynamic Module list summary cards and read their server-calculated values with the user's filters and permissions.
