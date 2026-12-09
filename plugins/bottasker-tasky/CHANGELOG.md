@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.67
+
+- Filter Dynamic Module record history by change type and recorded origin, using the same filters across pages.
+
+## 0.2.66
+
+- Identify who executed Dynamic Module changes and distinguish their identity from the permissions used.
+
+## 0.2.65
+
+- Schedule Dynamic Module follow-ups per record with an AI agent or person, from Tasky or an automation.
+
+## 0.2.64
+
+- Configure and manage Dynamic Module record follow-ups for BotTasker users, verified WhatsApp contacts and AI agents.
+
 ## 0.2.63
 
 - Preview, approve and monitor Dynamic Module spreadsheet imports and export filtered records.
