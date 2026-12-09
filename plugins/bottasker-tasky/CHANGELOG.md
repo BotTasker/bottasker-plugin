@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.2.67
+
+- Filter Dynamic Module record history by change type and recorded origin, using the same filters across pages.
+
+## 0.2.66
+
+- Identify who executed Dynamic Module changes and distinguish their identity from the permissions used.
+
+## 0.2.65
+
+- Schedule Dynamic Module follow-ups per record with an AI agent or person, from Tasky or an automation.
+
+## 0.2.64
+
+- Configure and manage Dynamic Module record follow-ups for BotTasker users, verified WhatsApp contacts and AI agents.
+
+## 0.2.63
+
+- Preview, approve and monitor Dynamic Module spreadsheet imports and export filtered records.
+
+## 0.2.62
+
+- Configure Dynamic Module list summary cards and read their server-calculated values with the user's filters and permissions.
+
+## 0.2.61
+
+- Configure named Dynamic Module permissions, assign them to users or roles, and bind them to field and record-button rules.
+
+## 0.2.60
+
+- Resolve saved views and configured record buttons from the open Dynamic Module and use the actual approval returned by the tool.
+
+## 0.2.59
+
+- Keep ficha rows within their 12-unit width when adding calculated values and correct only the row reported by validation.
+
+## 0.2.58
+
+- Configure personal and shared saved views, reverse related lists, invocable automation buttons and calculated fields for Dynamic Modules.
+
+## 0.2.57
+
+- Teach Tasky to arrange existing Dynamic Module rows in ordered desktop tabs and collapsible sections that stack on mobile.
+
+## 0.2.56
+
+- Teach Tasky to configure conditional visibility and required fields in Dynamic Modules and resolve blocked record edits.
+
 ## 0.2.55
 
 - Preserve explicit solution names and module choices and verify changes to existing module assignments.
