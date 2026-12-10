@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Create and edit one-page operating guides with section navigation, formatted text and multimedia. A revision-aware save updates what solution members can read.
+
 ## 1.0.1
 
 - Review confirmed process steps for AI agent opportunities and prioritize them by impact, verified tools, and the work a person must review.
