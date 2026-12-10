@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bottasker-tasky",
-  "version": "0.2.67",
+  "version": "1.0.1",
   "description": "Tasky helps build and operate BotTasker solutions through the BotTasker MCP.",
   "author": {
     "name": "BotTasker"
@@ -118,7 +118,7 @@
         "demo_recording_url": "https://youtu.be/GE1NGw_v7jc"
       },
       "publication": {
-        "release_notes": "Build dashboards directly from native Clients data, including records, interactions, overdue tasks, follow-up cycles and segments.",
+        "release_notes": "Discover business scenarios in chat before designing a solution, and document its purpose, operating steps, exceptions and flow in Guides.",
         "translations": {
           "en-US": {
             "subtitle": "Build BotTasker solutions",

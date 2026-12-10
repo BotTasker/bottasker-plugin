@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Review confirmed process steps for AI agent opportunities and prioritize them by impact, verified tools, and the work a person must review.
+
+## 0.2.68
+
+- Understand business operations and their important scenarios in chat before designing a solution. Save the verified purpose, steps, exceptions, and flow in the solution's operating guide.
+
 ## 0.2.67
 
 - Filter Dynamic Module record history by change type and recorded origin, using the same filters across pages.

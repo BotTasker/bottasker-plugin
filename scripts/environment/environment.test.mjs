@@ -42,13 +42,15 @@ function fixture(t) {
     if (args[0] === '--version') return '1.0.0'
     if (args.includes('--help')) return '--json --scope --keep-data'
     if (args[0] === 'mcp') {
-      return JSON.stringify([
+      assert.equal(args[1], 'get')
+      const servers = [
         ...state.installed.filter((p) => p.enabled).flatMap((p) => {
           const plugin = readJson(path.join(p.installPath, '.mcp.json'))
           return Object.entries(plugin.mcpServers).map(([name, server]) => ({ name, enabled: true, transport: server }))
         }),
         ...state.extraMcp,
-      ])
+      ]
+      return JSON.stringify(servers.find((server) => server.name === args[2]) ?? null)
     }
     if (args[1] === 'list') {
       // The real CLI reads enabled flags back from config on every invocation.
@@ -190,18 +192,15 @@ test('preparation preserves installations and canonical files', async (t) => {
   assert.equal(localCodexServer.oauth_resource, environments.local.url)
   assert.equal(readJson(path.join(generated, '.codex-plugin/plugin.json')).apps, undefined)
   assert.equal(fs.existsSync(path.join(generated, '.app.json')), false)
-  const portable = readJson(path.join(generated, 'plugin.json'))
-  const compatibility = readJson(path.join(generated, '.codex-plugin/plugin.json'))
-  assert.equal(portable.name, 'bottasker-tasky-local')
-  assert.equal(portable.version, compatibility.version)
-  assert.deepEqual(portable.extensions['com.openai'].interface, compatibility.interface)
-  assert.equal(portable.extensions['com.openai'].apps, undefined)
-  assert.equal(portable.extensions['com.openai'].review, undefined)
-  const portableMcp = readJson(path.join(generated, 'mcp.json'))
-  assert.deepEqual(Object.keys(portableMcp.mcpServers), ['bottasker-tasky-local'])
-  assert.equal(portableMcp.mcpServers['bottasker-tasky-local'].type, 'streamable-http')
-  assert.equal(portableMcp.mcpServers['bottasker-tasky-local'].url, environments.local.url)
-  assert.equal(portableMcp.mcpServers['bottasker-tasky-local'].extensions, undefined)
+  const manifest = readJson(path.join(generated, '.codex-plugin/plugin.json'))
+  assert.equal(manifest.name, 'bottasker-tasky-local')
+  assert.equal(manifest.requires_local_executor, true)
+  assert.equal(manifest.mcpServers, './.mcp.json')
+  assert.equal(manifest.extensions['com.openai'].review, undefined)
+  for (const file of ['plugin.json', 'mcp.json']) {
+    assert.equal(fs.existsSync(path.join(generated, file)), false)
+    assert.equal(fs.existsSync(path.join(f.root, 'plugins/bottasker-tasky', file)), true)
+  }
   assert.deepEqual(fs.readdirSync(path.join(generated, 'skills')), fs.readdirSync(path.join(f.root, 'plugins/bottasker-tasky/skills')))
 })
 
@@ -386,6 +385,19 @@ test('unrelated plugins and marketplaces survive switching', async (t) => {
   assert.equal(await f.invoke(['prod', '--install', '--client=claude']), 0, f.output())
   assert.deepEqual(f.states.claude.installed.find((p) => p.id === unrelatedPlugin.id), unrelatedPlugin)
   assert.deepEqual(f.states.claude.markets.find((m) => m.name === 'external'), unrelatedMarket)
+})
+
+test('an unused Git marketplace for PROD does not block installing localhost', async (t) => {
+  const f = fixture(t)
+  f.seed('codex', 'local')
+  const productionMarket = { name: 'bottasker-tasky', marketplaceSource: { sourceType: 'git' } }
+  f.states.codex.markets.push(productionMarket)
+  assert.equal(await f.invoke(['local', '--install', '--client=codex']), 0, f.output())
+  assert.equal(f.clients.codex.inspect().items[0].environment, 'local')
+  assert.ok(f.states.codex.markets.includes(productionMarket))
+  assert.equal(await f.invoke(['prod', '--install', '--client=codex']), 1)
+  assert.match(f.output(), /no pertenece a este repositorio/)
+  assert.ok(f.states.codex.markets.includes(productionMarket))
 })
 
 test('active standalone Codex MCP is detected before modification', async (t) => {

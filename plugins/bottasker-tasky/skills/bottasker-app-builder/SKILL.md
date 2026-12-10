@@ -22,6 +22,16 @@ Present the BotTasker business container as **solution/solutions** in English, *
 
 Support Spanish, Brazilian Portuguese, and English. Follow the user's explicitly requested response language; otherwise use the language of their current request, retaining the established preference when a short or mixed-language message is ambiguous. Apply that language to plans, questions, confirmations, summaries, and explanations of errors, even when a tool returns text in another language. Use the requested language for generated content, which may differ from the conversation language; changing the conversation language does not authorize translating or updating existing records. Preserve tool names, payload keys, enum values, identifiers, existing resource names, and error codes exactly. When referring to a visible product control, keep its actual label when needed to help the user find it.
 
+## Understand the operation in chat
+
+For a new solution, own the business discovery from the first message. Do this in chat, even before there is a solution. Use prior answers and supplied examples. Creating a record in the Processes module is a separate request. Read available context as needed while the conversation develops.
+
+1. Ask for a concrete case from intake to closure. Capture the current problem, the people affected, the intended outcome and what would demonstrate improvement.
+2. Walk through the main path. For each material step, capture who acts, what they need, how they decide, what changes, who acts next and what evidence they leave.
+3. Follow the branches that change what someone must do. Consider missing or inconsistent data, duplicates, rejection, withdrawal, urgent cases, absence, deadlines, retry and system failure where relevant. Establish who may view, act, approve, override or reopen a case when those differences affect the operation.
+4. Ask one high-impact question per turn by default. Group up to three related questions if useful. Skip known details. Record confirmed rules, harmless assumptions and open decisions in the conversation. Require an answer when it changes a responsibility, authorization, approval, state transition, deadline or recovery path. When a user corrects a rule, update all affected paths and tests.
+5. Start solution design once the objective, intake, actors, decision rules, material exceptions and observable endings are understood. A complete brief can go straight to design. Show the main and exception paths in business terms, check real BotTasker capabilities and include a testable outcome for each material scenario before requesting approval to build.
+
 ## Choose storage from the business need
 
 The user describes their problem. Decide which BotTasker modules solve it and ask only business questions whose answers change the result. Keep intake, responsibilities, stages, reporting and external channels grounded in what the user asked.
@@ -55,12 +65,12 @@ Roles and permissions are not a default pillar for this skill right now. Only in
 2. Call `bt_apps_list_modules` to discover allowed modules.
 3. Call `bt_apps_list` to avoid duplicate solutions.
 4. For an existing solution, resolve `appId` with `bt_apps_list` or `bt_apps_get`.
-5. Check the five Solution Experience Architecture pillars. Ask clarification questions before calling `bt_apps_blueprint_plan` or proposing a solution when missing answers would change the data model, intake path, tracking/control design, lifecycle, or daily work surfaces.
-6. When creating a complete solution from natural language and the critical pillars are clear enough, call `bt_apps_blueprint_plan`.
+5. Complete the conversational business discovery and check the five Solution Experience Architecture pillars. Ask about decisions that would change the result before calling `bt_apps_blueprint_plan`.
+6. Once the operation is understood, apply **Evaluate where AI agents can help** from `bottasker-process-designer`, including for solution requests that came straight to Solution Builder. Load that guidance without creating a process record. When a candidate merits investigation, consult the AI Agent Architect and call `bt_ai_agent_tools_discover` for its specific need. Include the prioritized opportunities or the reason to skip agents in the blueprint.
+7. When creating a complete solution from natural language and the critical pillars are clear enough, call `bt_apps_blueprint_plan` with the modules selected after that evaluation.
    When a name and modules have been selected, pass `name` and the exact `moduleKeys` to the planner. Review returned issues and any specialist stage marked `needs_configuration` before writes. For a modules-only update, send `payload.modules` and read back the solution to confirm the assignment and menu. Supply `menuGroups` only when changing the menu explicitly.
-7. Compile approved blueprints into proposed setup stages with `bt_apps_implementation_plan`; this does not execute them.
-8. If AI Agents may be needed, call `bt_ai_agent_tools_discover` only as supporting discovery, not as the owner of the solution plan.
-9. Present the solution blueprint as a visual design and ask for approval before writes.
+8. Present the solution blueprint as a visual design, include the operating guide, and ask for approval before writes.
+9. Compile the approved blueprint into proposed setup stages with `bt_apps_implementation_plan`.
 10. Review the proposed stages against current discovery and approvals. Execute each real setup step through its separately declared tool and verify the result; use the read-only `bt_apps_implementation_plan` to preview stages. The duplicate legacy runner alias is internal because it does not execute them.
 11. Create or update the solution with `bt_apps_create`, `bt_apps_update`, `bt_apps_update_menu`, or approved staged tools from the implementation plan.
 12. Delegate module implementation to specialists after solution creation:
@@ -81,6 +91,15 @@ Roles and permissions are not a default pillar for this skill right now. Only in
 13. If building from a reusable design, use `bt_apps_create_from_template`.
 14. If packaging an existing solution as a starter, use `bt_apps_export_template`.
 
+## Deliver the operating guide in Guías
+
+Include the operating guide in the approved plan for every solution Tasky creates, including template-based solutions. Guías is a fixed area of a solution. Use its existing tools with the actual `appId` after creation. The guide describes how the solution works for the people who use it.
+
+- Write in the agreed language. Use `purpose` for the intended business outcome, `description` for the scope, `audience` for the roles, and titled text blocks for each problem solved, daily steps, numbered or named scenarios, business rules, exceptions and escalation, and how a user knows a case is complete. List distinct confirmed problems and count them only when the count is meaningful. Use example blocks for representative cases. Include confirmed manual steps and call out parts still pending implementation or verification.
+- Use native `flowNodes` of type `stage`, `decision` and `result`. Include responsible roles, required information and expected results. Give nodes distinct IDs and positions with room for details and branches. Use `flowEdges` with real source and target node IDs and labels for decision conditions. Show both the main and exception paths and where each case ends or returns for rework.
+- Discover `bt_app_guides_list`, `bt_app_guides_get`, `bt_app_guides_create`, `bt_app_guides_update` and `bt_app_guides_publish`. List the solution's guides first, including copied template guides, and read a suitable existing guide before deciding whether to reuse, update or create. Preserve unrelated author-written content. On an ambiguous save result, list and read before retrying. Resolve conflicting matches instead of creating a duplicate or guessing the target.
+- After implementing and testing, save the guide against the verified solution and read it back. Publish internally for authorized solution users when the user has approved publication and the tool's permission and approval gates are satisfied. Otherwise report that the guide is a draft and what remains. Verify the published content before telling the user it is visible to readers. Point them to Guías in the solution.
+
 ## Solution Blueprint Responsibilities
 
 Solution Builder must explain:
@@ -93,6 +112,7 @@ Solution Builder must explain:
 - The daily work surfaces users need to operate the solution efficiently.
 - Which modules are recommended and why.
 - How modules will work together.
+- Where an AI agent would save work, what it can do, and when the responsible person takes over.
 - Which modules are optional or risky.
 - Which module specialist handles each part.
 - What questions must be answered before execution.
