@@ -25,6 +25,7 @@ Elige **una sola vía por cliente**. Tasky incluye 17 skills y usa el MCP de pro
 | Cliente y objetivo | Vía de instalación | Qué comprobar |
 | --- | --- | --- |
 | Codex CLI o una instalación directa del MCP con skills | [Comandos de Codex](#codex) | Plugin habilitado, 17 skills y OAuth completo |
+| ChatGPT Desktop en modo Work con el backend de desarrollo | [Prueba local en ChatGPT Desktop](#prueba-local-en-chatgpt-desktop) | **Tasky by BotTasker (Local)**, 17 skills y MCP en `localhost` |
 | ChatGPT con **Apps** y cuentas vinculadas | [Actualización del plugin en ChatGPT](#chatgpt-app-oauth-y-17-skills) | **Apps 1**, **Skills 17**, versión y cuenta visibles en la misma ficha |
 | Codex con una app personal ya registrada | [Paquete conectado local](#optional-native-app-connection-in-codex) | App accesible y 17 skills en esa instalación de Codex |
 | Claude Code | [Comandos de Claude Code](#claude-code) | Plugin habilitado y MCP autenticado desde `/mcp` |
@@ -110,6 +111,21 @@ node scripts/build-codex-package.mjs chatgpt-update --existing-plugin-zip=/ruta/
 El generador conserva exactamente el nombre técnico y la referencia a la app del ZIP descargado, pero toma las skills y los recursos de este repositorio. No copia credenciales, no vuelve a registrar la app ni solicita permisos nuevos. Excluye los servidores MCP duplicados y los casos de revisión del portal, que solo corresponden al paquete público con su servidor declarado. Una actualización de habilidades puede requerir un chat nuevo; ni generar el archivo ni instalar un marketplace local publica esta actualización en ChatGPT.
 
 Los ZIP que contienen la app personal quedan en `.tasky-runtime/`, excluido de Git. No subas esos archivos al repositorio ni a la solicitud pública del marketplace. No reutilices un ZIP de una app eliminada o de otra cuenta: el generador verifica el formato, pero solo el cliente autenticado puede confirmar el acceso y el consentimiento.
+
+## Prueba local en ChatGPT Desktop
+
+La variante **Tasky by BotTasker (Local)** carga las 17 skills de este checkout y conecta directamente con `http://localhost:3200/mcp`. ChatGPT Desktop ejecuta las llamadas desde tu equipo en un chat de Work con **Local** seleccionado. El paquete se instala desde un marketplace del equipo y el consentimiento de BotTasker se abre en `https://localhost:5185`. Puedes repetir la prueba sin publicar el plugin, registrar una app ni abrir un túnel. [Marketplaces locales en ChatGPT Desktop](https://developers.openai.com/plugins/build/plugins#how-local-marketplaces-work).
+
+1. Levanta `bottasker-core` en el puerto `3200` y `bottasker-web` con HTTPS en el `5185`. Desde este checkout, con `codex` disponible, ejecuta:
+
+   ```bash
+   node scripts/use-environment.mjs local --install --client=codex
+   ```
+
+2. Abre un chat nuevo en **Work → Local** en ChatGPT Desktop y selecciona **Tasky by BotTasker (Local)**. Si el catálogo conserva la versión anterior, reinicia la aplicación. Si te pide autenticarte, elige tu organización en el BotTasker de desarrollo. También puedes iniciar el flujo con `codex mcp login bottasker-tasky-local --scopes mcp:read` para una prueba de lectura.
+3. Pide «Muestra mi perfil y organización de BotTasker sin hacer cambios». Confirma que se usa `bt_context_get_profile` y que devuelve la organización local esperada. Puedes verificar el endpoint con `node scripts/use-environment.mjs status --client=codex`.
+
+Para probar cambios en las skills o en el manifiesto, vuelve a ejecutar el comando de instalación local y abre otro chat. Para probar cambios del backend, recarga el servidor local. Si cambian las herramientas disponibles, abre otro chat para que el cliente vuelva a descubrirlas.
 
 ## Optional native app connection in Codex
 

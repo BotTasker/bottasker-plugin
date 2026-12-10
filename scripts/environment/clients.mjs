@@ -12,14 +12,23 @@ const within = (parent, child) => {
   return relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative))
 }
 
+// An unused marketplace for the other environment does not affect the switch.
+const selectedMarketplaces = (state, ...targetNames) => state.markets.filter((market) =>
+  names.includes(market.name) && (targetNames.includes(market.name) || state.items.some((item) => item.marketplace === market.name)))
+
 export function createRunner(root) {
   return (bin, args) => {
     const result = spawnSync(bin, args, {
       cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
       timeout: 60_000, maxBuffer: 8 * 1024 * 1024,
     })
-    if (result.error) throw result.error
+    if (result.error) {
+      if (result.error.code === 'ETIMEDOUT') throw new Error(`${bin} ${args.join(' ')} agotó el tiempo de espera`)
+      throw result.error
+    }
     if (result.status !== 0) {
+      if (bin === 'codex' && args[0] === 'mcp' && args[1] === 'get' && result.status === 1 &&
+          result.stderr.split(/\r?\n/).includes(`Error: No MCP server named '${args[2]}' found.`)) return 'null'
       // Do not echo raw client output: it may contain credentials or unrelated configuration.
       throw new Error(`${bin} ${args.join(' ')} falló (código ${result.status ?? result.signal})`)
     }
@@ -36,14 +45,20 @@ export function createClient(client, root, run, {
   const configFile = path.join(codexHome, 'config.toml')
 
   function inspect() {
-    const raw = json(['plugin', 'list', '--json'])
+    // Only locally configured marketplaces participate in an environment switch.
+    const raw = json(['plugin', 'list', '--json', ...(client === 'codex' ? ['--disable', 'remote_plugin'] : [])])
     const plugins = client === 'codex' ? raw.installed : raw
     if (!Array.isArray(plugins)) throw new Error('Respuesta de plugin list no reconocida')
     const rawMarkets = json(['plugin', 'marketplace', 'list', '--json'])
     const markets = client === 'codex' ? rawMarkets.marketplaces : rawMarkets
     if (!Array.isArray(markets)) throw new Error('Respuesta de marketplace list no reconocida')
-    const effective = client === 'codex' ? json(['mcp', 'list', '--json']) : null
-    if (effective && !Array.isArray(effective)) throw new Error('Respuesta de mcp list no reconocida')
+    // Query only Tasky's config so a local switch doesn't wait for other MCPs' OAuth checks.
+    const effective = client === 'codex' ? names.flatMap((name) => {
+      const server = json(['mcp', 'get', name, '--json'])
+      if (server === null) return []
+      if (server?.name !== name) throw new Error(`Respuesta de mcp get no reconocida para ${name}`)
+      return [server]
+    }) : null
     const items = plugins.filter((p) => isTasky(p.pluginId || p.id)).map((p) => {
       const id = p.pluginId || p.id
       const [name, marketplace] = id.split('@')
@@ -98,7 +113,7 @@ export function createClient(client, root, run, {
     return { items, markets, effective }
   }
 
-  function assertManaged(state) {
+  function assertManaged(state, ...targetNames) {
     for (const item of state.items) {
       if (item.scope !== 'user') throw new Error(`Conflicto: ${item.id} está instalado en ámbito ${item.scope}. Resuélvelo desde Claude Code en ese ámbito`)
       if (item.error) throw new Error(`${item.id}: ${item.error}`)
@@ -106,7 +121,7 @@ export function createClient(client, root, run, {
         throw new Error(`${item.id} pertenece a un marketplace no administrado por este repositorio`)
       }
     }
-    for (const market of state.markets.filter((m) => names.includes(m.name))) {
+    for (const market of selectedMarketplaces(state, ...targetNames)) {
       const directory = client === 'codex'
         ? (market.marketplaceSource?.sourceType === 'local' && market.marketplaceSource.source)
         : (market.source === 'directory' && market.path)
@@ -185,12 +200,12 @@ export function describeState(client, state) {
 }
 
 // Preserve the installed payload, not the potentially edited source repository.
-export function snapshotClient(root, client, state) {
+export function snapshotClient(root, client, state, targetName) {
   const recoveryRoot = path.join(root, '.tasky-runtime', 'recovery')
   fs.mkdirSync(recoveryRoot, { recursive: true })
   const directory = fs.mkdtempSync(path.join(recoveryRoot, `${client}-`))
   const marketplaces = []
-  for (const market of state.markets.filter((m) => names.includes(m.name))) {
+  for (const market of selectedMarketplaces(state, targetName)) {
     const backup = path.join(directory, market.name)
     const source = client === 'codex' ? market.marketplaceSource.source : market.path
     fs.mkdirSync(backup, { recursive: true })
@@ -219,17 +234,17 @@ function signature(state) {
 export function switchClient(root, adapter, environment, targetRoot, write) {
   let snapshot
   let changed = false
+  const target = environments[environment]
   try {
     const before = adapter.inspect()
-    adapter.assertManaged(before)
-    snapshot = snapshotClient(root, adapter.name, before)
-    const target = environments[environment]
+    adapter.assertManaged(before, target.name)
+    snapshot = snapshotClient(root, adapter.name, before, target.name)
     const id = `${target.name}@${target.name}`
     write(`${label(adapter.name)}: aplicando ${target.label}…`)
     changed = true
     // Remove only this repository's Tasky entries, never unrelated plugins/marketplaces.
     for (const item of before.items) adapter.remove(item.id)
-    for (const market of before.markets.filter((m) => names.includes(m.name))) adapter.removeMarket(market.name)
+    for (const market of selectedMarketplaces(before, target.name)) adapter.removeMarket(market.name)
     adapter.addMarket(targetRoot)
     adapter.install(id)
     let after = adapter.inspect()
@@ -254,9 +269,10 @@ export function switchClient(root, adapter, environment, targetRoot, write) {
     if (changed) {
       try {
         const current = adapter.inspect()
-        adapter.assertManaged({ ...current, items: current.items.map((p) => ({ ...p, error: undefined })) })
+        const restoreMarkets = [target.name, ...snapshot.marketplaces.map((market) => market.name)]
+        adapter.assertManaged({ ...current, items: current.items.map((p) => ({ ...p, error: undefined })) }, ...restoreMarkets)
         for (const item of current.items) adapter.remove(item.id)
-        for (const market of current.markets.filter((m) => names.includes(m.name))) adapter.removeMarket(market.name)
+        for (const market of selectedMarketplaces(current, ...restoreMarkets)) adapter.removeMarket(market.name)
         for (const market of snapshot.marketplaces) adapter.addMarket(market.directory)
         for (const item of snapshot.items) {
           adapter.install(item.id)

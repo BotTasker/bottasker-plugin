@@ -160,6 +160,15 @@ Apply these selection rules before choosing a module:
 
 If two solutions remain valid, compare them using user-visible consequences: effort, operator experience, data integrity, automation, control, risk, and future change. Ask the user only for the decision that cannot be derived from business requirements.
 
+## Evaluate where AI agents can help
+
+After the main flow, responsibilities, decisions, and material exceptions are understood, review the steps for work an agent could take on. Do this for a process or solution design even when the user has not named AI. Include existing processes when the user asks how to improve or automate them. Use confirmed steps as evidence and identify missing facts only when they change the recommendation.
+
+- Look for time spent interpreting messages or documents, extracting information, resolving ambiguous requests, comparing options with written criteria, preparing summaries or drafts, and explaining exceptions. Prioritize by expected time saved, frequency, rework, and the consequence of a mistake. If the work already follows reliable rules, keep it in workflow automation. Inventory quantities, routing by state, duplicate checks, and fixed thresholds are examples.
+- For each worthwhile opportunity, explain the process step, the work the agent would perform, what starts it, what data it can read, what it produces or changes, who reviews or takes over and when, and how to test the result. Start with read-only assistance or drafts when that meets the need. Keep approvals, payments, and confirmation of physical events with the accountable person.
+- Verify the narrowest relevant BotTasker agent capabilities with the AI Agent Architect and tool discovery. Include access to the actual source, channels or file formats, and the right to perform each suggested action. Label missing access or configuration as a prerequisite. If no verified agent has a worthwhile use, say so briefly and name the work best handled by a workflow or by a person.
+- Include the prioritized opportunities in the design for review, and carry approved choices into the process implementation notes or operating guide. Reuse a suitable existing agent or recommend one focused pilot before adding several agents. Treat approval of the agent's responsibilities and tools as a prerequisite to creation or activation.
+
 ## Dynamic Specialist Orchestration
 
 The Process Designer must consult current BotTasker capabilities while the process is being defined. This is a just-in-time loop, not a one-time catalog check and not a reason to load every skill.
@@ -329,6 +338,7 @@ When the user wants an implementable solution, load `bottasker-app-builder` and 
 - actors, channels, handoffs, approvals, exceptions, and service levels;
 - business objects, important fields, relations, status lifecycle, and source of truth;
 - every intake path and its mapping to stored data or process action;
+- the prioritized AI opportunities and the steps whose rules or accountable decisions stay with workflows or people;
 - agent responsibilities, inputs, outputs, tools, knowledge, permissions, and human takeover;
 - deterministic automations, triggers, branches, retries, external integrations, and observability;
 - operational boards or daily work surfaces and the data/state that drives them;
