@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.68
+
+- Configure Salesforce actions, agent tools and event triggers with automatic webhook cleanup.
+
 ## 0.2.67
 
 - Filter Dynamic Module record history by change type and recorded origin, using the same filters across pages.
