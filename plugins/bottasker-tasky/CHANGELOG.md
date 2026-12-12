@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+- Document Salesforce push notifications, shared subscriptions and automatic cleanup for agent inputs and workflows.
+
 ## 1.0.4
 
 - Add shared Salesforce change triggers to workflow and agent input guidance.
