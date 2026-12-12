@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Configure Salesforce actions in automations and limit Salesforce tools to the intended agent and contact scope.
+
 ## 1.0.2
 
 - Create and edit one-page operating guides with section navigation, formatted text and multimedia. A revision-aware save updates what solution members can read.

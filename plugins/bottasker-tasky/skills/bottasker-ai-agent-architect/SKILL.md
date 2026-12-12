@@ -10,6 +10,10 @@ Use this skill only as the specialist for the BotTasker `ai-agents` module. It d
 If the user asks to create a complete solution, route to `bottasker-app-builder` first. Return here only after Solution Builder has selected AI Agents as a required module and has provided the solution context.
 
 
+## Salesforce
+
+Discover the Salesforce worker and its agent action `salesforce_tools` in the current solution. Use `bt_credentials_list` to select a `salesforce_api` connection by ID. If missing, guide the user to Connections → Salesforce and wait for OAuth. Never request tokens. Use the live schema to prepare `connection` and only the requested `enable_<operation>` flags. Use `bt_ai_agents_add_item` on the intended agent worker and verify the saved tool. Keep `allowAllRecords` off for external conversations. This requires a unique text external ID named `BotTaskerContactId__c` on Lead or Contact. Only enable broader access for an explicitly authorized internal agent. Ask before enabling writes or widening access. Never run a live write just to test configuration.
+
 ## Native tool loading
 
 In Codex or Claude Code, the canonical `bt_*` operations below may be deferred. Use the client’s native tool search to load the exact operation and its input schema before calling it; use the returned namespace rather than inventing a function name. Follow `bottasker-router` for native discovery and approvals. In BotTasker’s in-app Tasky, use the tools supplied by its runtime instead.

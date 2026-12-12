@@ -12,6 +12,10 @@ Use this skill to build AI agents and workflow automations in BotTasker.
 For complex AI Agent systems with subagents, dynamically discovered tools, tool configuration schemas, or natural-language solution blueprints, delegate planning to `bottasker-ai-agent-architect` first. Continue here when the approved plan needs workflow graphs, action instances, edges, or test runs.
 
 
+## Salesforce
+
+Discover the Salesforce worker, available workflow actions and their current schemas. Use `bt_credentials_list` to find the user's `salesforce_api` connection or guide them through Connections → Salesforce. Never request tokens or passwords. Use `bt_workflows_add_action` with the discovered registry ID and action key. Save `connection`, the field mappings and any selected custom field through `bt_action_instances_update_config`. Use upsert with a unique external ID for retryable lead or contact registration. Check the saved node and its configuration status. Use the returned record ID in dependent steps. Never run a live write just to verify the node.
+
 ## Native tool loading
 
 In Codex or Claude Code, the canonical `bt_*` operations below may be deferred. Use the client’s native tool search to load the exact operation and its input schema before calling it; use the returned namespace rather than inventing a function name. Follow `bottasker-router` for native discovery and approvals. In BotTasker’s in-app Tasky, use the tools supplied by its runtime instead.
