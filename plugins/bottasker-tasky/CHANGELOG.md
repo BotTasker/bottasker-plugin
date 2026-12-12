@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.5
+
+- Document Salesforce push notifications, shared subscriptions and automatic cleanup for agent inputs and workflows.
+
+## 1.0.4
+
+- Add shared Salesforce change triggers to workflow and agent input guidance.
+
+## 1.0.3
+
+- Configure Salesforce actions in automations and limit Salesforce tools to the intended agent and contact scope.
+
 ## 1.0.2
 
 - Create and edit one-page operating guides with section navigation, formatted text and multimedia. A revision-aware save updates what solution members can read.
