@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Add shared Salesforce change triggers to workflow and agent input guidance.
+
 ## 1.0.3
 
 - Configure Salesforce actions in automations and limit Salesforce tools to the intended agent and contact scope.
