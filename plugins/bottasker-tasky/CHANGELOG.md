@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.69
+
+- Guide Salesforce aggregate queries and bounded record pages for internal agents and workflows.
+
 ## 0.2.68
 
 - Configure Salesforce actions, agent tools and event triggers with automatic webhook cleanup.
