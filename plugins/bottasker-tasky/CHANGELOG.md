@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6
+
+- Guide Salesforce aggregate queries and bounded record pages for internal agents and workflows.
+
 ## 1.0.5
 
 - Document Salesforce push notifications, shared subscriptions and automatic cleanup for agent inputs and workflows.
