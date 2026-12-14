@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.74
+
+- Manage default, fixed and provider-based rates through the same versioned tariff as Monetization. Preserve plan overrides and unrelated tool prices.
+
+## 0.2.73
+
+- Document internal superadmin review of tool costs and approval of versioned tariffs.
+
+## 0.2.72
+
+- Teach Tasky to discover the read-only LinkedIn worker for workflow actions and agent tools powered by Harvest API.
+
+## 0.2.71
+
+- Explain bounded adaptive searches, scoped strategy history and how to interpret incremental discovery credit.
+
+## 0.2.70
+
+- Guide agents through smart prospecting, scheduled searches and opt-in Clients registration.
+
 ## 0.2.69
 
 - Guide Salesforce aggregate queries and bounded record pages for internal agents and workflows.
