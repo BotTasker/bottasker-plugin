@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7
+
+- Add complete WhatsApp campaign management guidance: all audiences, imports, source edits, media, variables, Meta metrics, scheduling, approval-gated sends and delivery controls.
+
 ## 1.0.6
 
 - Guide Salesforce aggregate queries and bounded record pages for internal agents and workflows.
