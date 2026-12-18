@@ -134,3 +134,5 @@ Use the configuration reads to inspect saved editor data. For a non-executing ch
 ## Cart payment routing
 
 Route requests about Carritos, paid/unpaid carts, payment evidence, payment links, cart search and quantities to `bottasker-catalog-architect`. Route paid-event automation to `bottasker-automation-engineer`, and agent payment tools/input to `bottasker-ai-agent-architect`. Use the single sales-tools / Carritos family; avoid duplicate payment workers. Route real customer records to Clientes and file operations to Ops as needed. Confirm the deployed tool inventory: updated skill text alone does not deploy new MCP tools or authenticate OAuth.
+
+- WhatsApp campaigns, bulk sends, campaign audiences, scheduling, pacing or delivery controls: use `bottasker-whatsapp-campaign-manager` (module `whatsapp-campaigns`). This is distinct from template authoring; discover `bt_campaigns_*` tools and keep real sends behind pending-action approval.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "BotTasker WhatsApp Campaign Manager"
+  short_description: "Manage WhatsApp campaign audiences, messages, schedules and delivery controls."
+  brand_color: "#2563EB"
+  default_prompt: "Create or manage a WhatsApp campaign in the active BotTasker solution."
+policy:
+  allow_implicit_invocation: true
