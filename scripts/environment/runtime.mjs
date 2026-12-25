@@ -108,7 +108,9 @@ export const buildLocalPlugin = (root) => {
   fs.mkdirSync(path.dirname(pluginTarget), { recursive: true })
   fs.cpSync(canonicalPlugin, pluginTarget, {
     recursive: true,
-    filter: (source) => path.basename(source) !== '.DS_Store',
+    // Codex prefers the portable root manifest when present and caps its tool catalog.
+    filter: (source) => path.basename(source) !== '.DS_Store' &&
+      !['plugin.json', 'mcp.json'].includes(path.relative(canonicalPlugin, source)),
   })
 
   const codexManifestPath = path.join(pluginTarget, '.codex-plugin', 'plugin.json')
@@ -121,6 +123,7 @@ export const buildLocalPlugin = (root) => {
   codexManifest.name = localPluginName
   codexManifest.version = localVersion
   codexManifest.description = `${codexManifest.description} Local development environment.`
+  codexManifest.requires_local_executor = true
   delete codexManifest.apps
   codexManifest.interface = {
     ...codexManifest.interface,
@@ -133,26 +136,9 @@ export const buildLocalPlugin = (root) => {
   claudeManifest.version = localVersion
   claudeManifest.description = `${claudeManifest.description} Local development environment.`
 
-  writeJson(claudeManifestPath, claudeManifest)
-  const portableManifestPath = path.join(pluginTarget, 'plugin.json')
-  const portableManifest = readJson(portableManifestPath)
-  Object.assign(portableManifest, {
-    name: localPluginName,
-    version: localVersion,
-    description: codexManifest.description,
-  })
-  portableManifest.extensions['com.openai'].interface = codexManifest.interface
-  delete portableManifest.extensions['com.openai'].apps
-  // Review cases describe the hosted service, not a developer's local data.
-  delete portableManifest.extensions['com.openai'].review
   delete codexManifest.extensions?.['com.openai']?.review
   writeJson(codexManifestPath, codexManifest)
-  writeJson(portableManifestPath, portableManifest)
-  const portableMcp = readJson(path.join(pluginTarget, 'mcp.json'))
-  const portableServer = portableMcp.mcpServers[productionPluginName]
-  portableServer.url = localMcpUrl
-  portableMcp.mcpServers = { [localPluginName]: portableServer }
-  writeJson(path.join(pluginTarget, 'mcp.json'), portableMcp)
+  writeJson(claudeManifestPath, claudeManifest)
   fs.rmSync(path.join(pluginTarget, '.app.json'), { force: true })
   writeJson(path.join(pluginTarget, '.mcp.json'), {
     mcpServers: {

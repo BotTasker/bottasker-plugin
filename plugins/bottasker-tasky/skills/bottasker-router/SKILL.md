@@ -29,7 +29,7 @@ In Codex and Claude Code, first load the operations below through the client's n
 1. Call `bt_context_get_profile`.
 2. Call `bt_apps_list_modules`.
 3. Call `bt_mcp_find_tools` with the target `moduleKey`, `intent`, and expected `effect` before assuming a concrete tool exists.
-4. If the user asks to create a complete solution from natural language, route to `bottasker-app-builder` and call `bt_apps_blueprint_plan`.
+4. For a complete solution from natural language, route to `bottasker-app-builder` for conversational business discovery. Run `bt_apps_blueprint_plan` once the important operating rules are clear. For new solutions, include the operating guide in the approved implementation, including when starting from a template.
 5. If the user asks specifically for AI Agents inside an existing or already-approved solution, route to `bottasker-ai-agent-architect` and call `bt_ai_agent_tools_discover`.
 6. If the user asks for a module-specific operation, call `bt_mcp_list_skills` and load the relevant MCP skill with `bt_mcp_load_skill`.
 7. If the user mentions an existing solution but not an `appId`, call `bt_apps_list` and resolve the solution by name. If multiple matches are plausible, ask for the target solution.
@@ -134,3 +134,5 @@ Use the configuration reads to inspect saved editor data. For a non-executing ch
 ## Cart payment routing
 
 Route requests about Carritos, paid/unpaid carts, payment evidence, payment links, cart search and quantities to `bottasker-catalog-architect`. Route paid-event automation to `bottasker-automation-engineer`, and agent payment tools/input to `bottasker-ai-agent-architect`. Use the single sales-tools / Carritos family; avoid duplicate payment workers. Route real customer records to Clientes and file operations to Ops as needed. Confirm the deployed tool inventory: updated skill text alone does not deploy new MCP tools or authenticate OAuth.
+
+- WhatsApp campaigns, bulk sends, campaign audiences, scheduling, pacing or delivery controls: use `bottasker-whatsapp-campaign-manager` (module `whatsapp-campaigns`). This is distinct from template authoring; discover `bt_campaigns_*` tools and keep real sends behind pending-action approval.

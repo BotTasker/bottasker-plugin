@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.0.8
+
+- Bring LinkedIn, smart prospecting and tool pricing guidance from 0.2.74 into the release with WhatsApp campaigns and solution guides.
+- Update installation instructions to account for all 18 skills.
+
+## 1.0.7
+
+- Add complete WhatsApp campaign management guidance: all audiences, imports, source edits, media, variables, Meta metrics, scheduling, approval-gated sends and delivery controls.
+
+## 1.0.6
+
+- Guide Salesforce aggregate queries and bounded record pages for internal agents and workflows.
+
+## 1.0.5
+
+- Document Salesforce push notifications, shared subscriptions and automatic cleanup for agent inputs and workflows.
+
+## 1.0.4
+
+- Add shared Salesforce change triggers to workflow and agent input guidance.
+
+## 1.0.3
+
+- Configure Salesforce actions in automations and limit Salesforce tools to the intended agent and contact scope.
+
+## 1.0.2
+
+- Create and edit one-page operating guides with section navigation, formatted text and multimedia. A revision-aware save updates what solution members can read.
+
+## 1.0.1
+
+- Review confirmed process steps for AI agent opportunities and prioritize them by impact, verified tools, and the work a person must review.
+
 ## 0.2.74
 
 - Manage default, fixed and provider-based rates through the same versioned tariff as Monetization. Preserve plan overrides and unrelated tool prices.
@@ -27,6 +60,7 @@
 ## 0.2.68
 
 - Configure Salesforce actions, agent tools and event triggers with automatic webhook cleanup.
+- Understand business operations and their important scenarios in chat before designing a solution. Save the verified purpose, steps, exceptions, and flow in the solution's operating guide.
 
 ## 0.2.67
 
