@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8
+
+- Bring LinkedIn, smart prospecting and tool pricing guidance from 0.2.74 into the release with WhatsApp campaigns and solution guides.
+- Update installation instructions to account for all 18 skills.
+
 ## 1.0.7
 
 - Add complete WhatsApp campaign management guidance: all audiences, imports, source edits, media, variables, Meta metrics, scheduling, approval-gated sends and delivery controls.
@@ -28,8 +33,33 @@
 
 - Review confirmed process steps for AI agent opportunities and prioritize them by impact, verified tools, and the work a person must review.
 
+## 0.2.74
+
+- Manage default, fixed and provider-based rates through the same versioned tariff as Monetization. Preserve plan overrides and unrelated tool prices.
+
+## 0.2.73
+
+- Document internal superadmin review of tool costs and approval of versioned tariffs.
+
+## 0.2.72
+
+- Teach Tasky to discover the read-only LinkedIn worker for workflow actions and agent tools powered by Harvest API.
+
+## 0.2.71
+
+- Explain bounded adaptive searches, scoped strategy history and how to interpret incremental discovery credit.
+
+## 0.2.70
+
+- Guide agents through smart prospecting, scheduled searches and opt-in Clients registration.
+
+## 0.2.69
+
+- Guide Salesforce aggregate queries and bounded record pages for internal agents and workflows.
+
 ## 0.2.68
 
+- Configure Salesforce actions, agent tools and event triggers with automatic webhook cleanup.
 - Understand business operations and their important scenarios in chat before designing a solution. Save the verified purpose, steps, exceptions, and flow in the solution's operating guide.
 
 ## 0.2.67
